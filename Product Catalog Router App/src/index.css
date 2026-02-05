@@ -1,0 +1,268 @@
+:root {
+  --bg: #0f1220;
+  --panel: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --text: #eef1ff;
+  --muted: #a9b0ff;
+  --accent: #6c7cff;
+  --accent-soft: rgba(108,124,255,.15);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial;
+  background: radial-gradient(circle at top, #1a1f3d, #0f1220);
+  color: var(--text);
+}
+
+/* layout */
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* navbar */
+
+.nav {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(14px);
+  background: rgba(15,18,32,.75);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .4px;
+  font-size: 18px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.nav-link:hover {
+  background: var(--accent-soft);
+}
+
+.nav-link--active {
+  color: white;
+  background: var(--accent);
+}
+
+/* buttons */
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg,#6c7cff,#8a96ff);
+  color: white;
+}
+
+.btn--secondary {
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* links */
+
+.btn-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* filter box */
+
+.filter-placeholder {
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+
+/* grid */
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+}
+
+/* cards */
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,.4);
+}
+
+.card-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.card-desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* category pill */
+
+.pill {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* details */
+
+.details {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  max-width: 600px;
+}
+
+.price.big {
+  font-size: 24px;
+}
+
+/* text */
+
+.muted {
+  color: var(--muted);
+}
+
+/* smooth feel */
+
+* {
+  transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+}
+
+/* HERO SECTION */
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 700px;
+  display: grid;
+  gap: 18px;
+}
+
+.hero-badge {
+  background: rgba(108,124,255,.15);
+  color: #6c7cff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  width: fit-content;
+  margin: auto;
+}
+
+.hero-title {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.hero-text {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-link:hover {
+  text-decoration: underline;
+}
